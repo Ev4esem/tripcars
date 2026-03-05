@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TripCars - Каталог автомобилей</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff7b00",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#23190f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-primary/20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 md:px-10 lg:px-40 py-3">
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-8">
+    <div class="flex items-center gap-10">
+      <a href="index.html" class="flex items-center gap-2 text-primary">
+        <span class="material-symbols-outlined text-3xl">directions_car</span>
+        <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">TripCars</h1>
+      </a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="index.html">Главная</a>
+        <a class="text-sm font-semibold text-primary" href="#">Автомобили</a>
+        <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Аренда</a>
+        <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Поддержка</a>
+      </nav>
+    </div>
+    <div class="flex flex-1 justify-end items-center gap-4">
+      <div class="relative hidden sm:block w-full max-w-xs">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+        <input class="w-full rounded-lg border-none bg-slate-200 dark:bg-primary/10 pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/50 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400" placeholder="Поиск автомобилей..." type="text"/>
+      </div>
+      <button class="flex items-center justify-center rounded-full overflow-hidden border-2 border-primary/20 p-0.5">
+        <div class="size-8 rounded-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSP4AtPp5WnE2ohyHAU_g26KVzJlpUiv_rUXMqpVSx6zFKKUZdYalk3KP9e2tkuiW_oUm3OnPaSC9gLRr6vcugCnjZkbGnR0ij7IhAG5NSqxNdT-3hPGEvWxEZ5ZSSIPV26-6BWBTsGIBgKtF85VaKsrKHs2AEGeatzY3IIaGy1xRfuTngGPYswlTL2FF6yFbQw1TV4b1UgnqhibNUMwYez2K1LCkTWHMPMRY6xnm9DpzFxGch_zua1JaoM8imfoq2L78EpSyUChI')"></div>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-4 md:px-10 lg:px-0 py-8">
+  <!-- Hero Title Section -->
+  <div class="mb-8 space-y-2">
+    <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white md:text-5xl">Каталог автомобилей</h2>
+    <p class="text-lg text-slate-600 dark:text-slate-400">Изучите наш премиальный автопарк — роскошные и спортивные автомобили для вашего следующего путешествия.</p>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="mb-10 flex flex-wrap items-center gap-3">
+    <button class="flex items-center gap-2 rounded-lg bg-slate-200 dark:bg-primary/10 px-4 py-2 text-sm font-medium hover:bg-slate-300 dark:hover:bg-primary/20 transition-all border border-transparent dark:border-primary/5">
+      Цена <span class="material-symbols-outlined text-lg">expand_more</span>
+    </button>
+    <button class="flex items-center gap-2 rounded-lg bg-slate-200 dark:bg-primary/10 px-4 py-2 text-sm font-medium hover:bg-slate-300 dark:hover:bg-primary/20 transition-all border border-transparent dark:border-primary/5">
+      Класс <span class="material-symbols-outlined text-lg">expand_more</span>
+    </button>
+    <button class="flex items-center gap-2 rounded-lg bg-slate-200 dark:bg-primary/10 px-4 py-2 text-sm font-medium hover:bg-slate-300 dark:hover:bg-primary/20 transition-all border border-transparent dark:border-primary/5">
+      Трансмиссия <span class="material-symbols-outlined text-lg">expand_more</span>
+    </button>
+    <button class="flex items-center gap-2 rounded-lg bg-slate-200 dark:bg-primary/10 px-4 py-2 text-sm font-medium hover:bg-slate-300 dark:hover:bg-primary/20 transition-all border border-transparent dark:border-primary/5">
+      Топливо <span class="material-symbols-outlined text-lg">expand_more</span>
+    </button>
+    <button class="flex items-center gap-2 rounded-lg bg-slate-200 dark:bg-primary/10 px-4 py-2 text-sm font-medium hover:bg-slate-300 dark:hover:bg-primary/20 transition-all border border-transparent dark:border-primary/5">
+      Места <span class="material-symbols-outlined text-lg">expand_more</span>
+    </button>
+    <div class="ml-auto flex items-center gap-2 text-slate-500 text-sm font-medium">
+      <span class="material-symbols-outlined">filter_list</span> Ещё фильтры
+    </div>
+  </div>
+
+  <!-- Car Grid -->
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+    <!-- Mercedes G63 Card -->
+    <div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-primary/5 border border-slate-200 dark:border-primary/10 shadow-sm transition-all hover:shadow-xl hover:-translate-y-1">
+      <div class="aspect-[16/10] w-full overflow-hidden">
+        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-QbslJnm8PFKD9D1v69r0eT43zCeDC48Cx33jhfZKS2kB8t_gdtRyiFE0evYFPZLsffZU24pk14CAAmaXrLO1YzlKPXOUUTOYwANyLKWJM2_UbmE8iatK9wu_Tz-5dy1fpg-ix2RHW7YZAKqiW5w_DyfCIw7ar4UorWz8TUwMj5aCWTEiT69rvPKnE9tnQk3DmN1aZPcOLPWFLwtRRiCrc0cZdGMthfHQ2qK10EIDRHbLnGS-PAuDzW9WQ5Aths-R9JdrxLuktnc')"></div>
+      </div>
+      <div class="flex flex-1 flex-col p-5">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Mercedes-Benz G63</h3>
+          <div class="mt-1 flex items-baseline gap-1">
+            <span class="text-xl font-black text-primary">45 000 ₽</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">/ сут.</span>
+          </div>
+        </div>
+        <div class="mb-6 flex flex-wrap gap-x-4 gap-y-2">
+          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined text-base text-primary">settings</span> Автомат
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined text-base text-primary">engineering</span> 4.0L V8
+          </div>
+        </div>
+        <div class="mt-auto flex gap-2">
+          <a href="details.html" class="flex-1 rounded-lg border border-slate-300 dark:border-primary/20 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors text-center">Подробнее</a>
+          <button class="flex-1 rounded-lg bg-primary py-2.5 text-sm font-bold text-white hover:opacity-90 transition-opacity">Забронировать</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toyota Land Cruiser Card -->
+    <div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-primary/5 border border-slate-200 dark:border-primary/10 shadow-sm transition-all hover:shadow-xl hover:-translate-y-1">
+      <div class="aspect-[16/10] w-full overflow-hidden">
+        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgNapqpVuSPDutC4TRfNHXrS_c97XtZrAzN3fRzhWGVWKCDJIovnCsv04gM3nQnf0wgGtVDyvm90lehDomyt8z1y0vCugc0Amswfts1ATaPHYYcyaqmjGV4MfWJIC6qPa0pokFenqo0qtCWukuJlnagIvmBnELTFpG-nVV8CTd9eEgTeYzGI7WbMqmTC7F0orgET5FmFcXtWjSGB9f2PnMCDlHwpl1ujj6EF4ddaTRMghOvGwlzl7Lx2oV7vhCfLgUemQMKdOHKEs')"></div>
+      </div>
+      <div class="flex flex-1 flex-col p-5">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Toyota Land Cruiser</h3>
+          <div class="mt-1 flex items-baseline gap-1">
+            <span class="text-xl font-black text-primary">35 000 ₽</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">/ сут.</span>
+          </div>
+        </div>
+        <div class="mb-6 flex flex-wrap gap-x-4 gap-y-2">
+          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined text-base text-primary">settings</span> Автомат
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined text-base text-primary">engineering</span> 3.5L V6
+          </div>
+        </div>
+        <div class="mt-auto flex gap-2">
+          <button class="flex-1 rounded-lg border border-slate-300 dark:border-primary/20 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors">Подробнее</button>
+          <button class="flex-1 rounded-lg bg-primary py-2.5 text-sm font-bold text-white hover:opacity-90 transition-opacity">Забронировать</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BMW X5 Card -->
+    <div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-primary/5 border border-slate-200 dark:border-primary/10 shadow-sm transition-all hover:shadow-xl hover:-translate-y-1">
+      <div class="aspect-[16/10] w-full overflow-hidden">
+        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDL07LZuAl8uzTfEk1-ZdfBNQ8QALxgljhrEaEX_FrDU-xVyGWQGA6S763hRx1dLsRPt7sH8D3yYBr4_ENcAFZdrHOG0-9cAHLfIfkGYjHPKrUgnAKU5BQABGk7ZhDv9Rtp6sL5fgLRrMkyVbYKDrKPEE5zQicXWhBc8SrmHEIx64AswzsuyLG8P3GI_eYfK-CSoLegWv8KHXTh3cA7MKeA981VIIxhy-NjPzY2ZDI7Mo3CQFJk2fGPYn2qF-Ot77zQlX2ypcxbK0o')"></div>
+      </div>
+      <div class="flex flex-1 flex-col p-5">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">BMW X5</h3>
+          <div class="mt-1 flex items-baseline gap-1">
+            <span class="text-xl font-black text-primary">25 000 ₽</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">/ сут.</span>
+          </div>
+        </div>
+        <div class="mb-6 flex flex-wrap gap-x-4 gap-y-2">
+          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined text-base text-primary">settings</span> Автомат
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined text-base text-primary">engineering</span> 3.0L I6
+          </div>
+        </div>
+        <div class="mt-auto flex gap-2">
+          <button class="flex-1 rounded-lg border border-slate-300 dark:border-primary/20 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors">Подробнее</button>
+          <button class="flex-1 rounded-lg bg-primary py-2.5 text-sm font-bold text-white hover:opacity-90 transition-opacity">Забронировать</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toyota Camry Card -->
+    <div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-primary/5 border border-slate-200 dark:border-primary/10 shadow-sm transition-all hover:shadow-xl hover:-translate-y-1">
+      <div class="aspect-[16/10] w-full overflow-hidden">
+        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjv75m68lhQrr0Y-H_eRx_Yns-G2TwDNvxKGE0wXHFGdvktktJzVC3W3r3wA6rwnKEu-EE_hndnz4pWrXQro1HBE07XpQ08Hd8QBlcdBRr82XkJyFbW08lrGD9vbBHas9XXmAMHhDuT_HdN12JS9zL3PbtFNdE2dcpD4YwRF5dzAEjU9Kejza86a-ehc1syoiH3aNODmHQ59pzHrieYjiuhWytV-tYYqZsK5z_KIi1qjvbBTbrFGUGDLpLnFIgjzvWapyGwbwcHik')"></div>
+      </div>
+      <div class="flex flex-1 flex-col p-5">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Toyota Camry</h3>
+          <div class="mt-1 flex items-baseline gap-1">
+            <span class="text-xl font-black text-primary">12 000 ₽</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">/ сут.</span>
+          </div>
+        </div>
+        <div class="mb-6 flex flex-wrap gap-x-4 gap-y-2">
+          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined text-base text-primary">settings</span> Автомат
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined text-base text-primary">engineering</span> 2.5L I4
+          </div>
+        </div>
+        <div class="mt-auto flex gap-2">
+          <button class="flex-1 rounded-lg border border-slate-300 dark:border-primary/20 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-primary/10 transition-colors">Подробнее</button>
+          <button class="flex-1 rounded-lg bg-primary py-2.5 text-sm font-bold text-white hover:opacity-90 transition-opacity">Забронировать</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Load More Section -->
+  <div class="mt-12 flex flex-col items-center justify-center gap-4 py-8 border-t border-slate-200 dark:border-primary/10">
+    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Показано 4 из 24 доступных автомобилей</p>
+    <button class="rounded-full bg-primary/10 px-8 py-3 text-sm font-bold text-primary hover:bg-primary/20 transition-all">
+      Загрузить ещё
+    </button>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="mt-auto w-full border-t border-slate-200 dark:border-primary/20 bg-slate-50 dark:bg-background-dark py-12 px-10 lg:px-40">
+  <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 md:grid-cols-4">
+    <div class="space-y-4">
+      <div class="flex items-center gap-2 text-primary">
+        <span class="material-symbols-outlined text-3xl">directions_car</span>
+        <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">TripCars</h1>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-400">Предоставляем лучший опыт вождения с 2010 года. Дагестан и весь Северный Кавказ.</p>
+    </div>
+    <div>
+      <h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Быстрые ссылки</h4>
+      <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <li><a class="hover:text-primary" href="index.html">О нас</a></li>
+        <li><a class="hover:text-primary" href="#">Автопарк</a></li>
+        <li><a class="hover:text-primary" href="#">Локации аренды</a></li>
+        <li><a class="hover:text-primary" href="#">Акции</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Поддержка</h4>
+      <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <li><a class="hover:text-primary" href="#">Контакты</a></li>
+        <li><a class="hover:text-primary" href="#">Центр помощи</a></li>
+        <li><a class="hover:text-primary" href="#">Политика конфиденциальности</a></li>
+        <li><a class="hover:text-primary" href="#">Условия использования</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Рассылка</h4>
+      <div class="flex flex-col gap-2">
+        <input class="rounded-lg border-slate-300 dark:border-primary/20 bg-transparent py-2 text-sm focus:ring-primary" placeholder="Ваш email" type="email"/>
+        <button class="rounded-lg bg-primary py-2 text-sm font-bold text-white hover:opacity-90 transition-opacity">Подписаться</button>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto mt-12 max-w-[1200px] border-t border-slate-200 dark:border-primary/10 pt-8 text-center text-xs text-slate-500">
+    © 2024 TripCars Luxury Rentals. Все права защищены.
+  </div>
+</footer>
+
+</div>
+</body></html>

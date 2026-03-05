@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html class="dark" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff7b00",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#1a130a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "header": ["Montserrat", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+    </style>
+<title>TripCars — Лучший автопарк Дагестана</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col">
+
+<!-- Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4">
+  <div class="mx-auto flex max-w-7xl items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-3xl">directions_car</span>
+      <h2 class="text-xl font-extrabold tracking-tight text-white uppercase">TripCars</h2>
+    </div>
+    <nav class="hidden md:flex items-center gap-10">
+      <a class="text-sm font-semibold hover:text-primary transition-colors text-white" href="catalog.html">Автопарк</a>
+      <a class="text-sm font-semibold hover:text-primary transition-colors text-white" href="#">Условия</a>
+      <a class="text-sm font-semibold hover:text-primary transition-colors text-white" href="#">О нас</a>
+      <a class="text-sm font-semibold hover:text-primary transition-colors text-white" href="#">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a class="hidden sm:block text-sm font-bold text-primary" href="tel:+79991234567">+7 (999) 123-45-67</a>
+      <a href="catalog.html" class="rounded-lg bg-primary px-6 py-2.5 text-sm font-bold text-background-dark transition-transform hover:scale-105 active:scale-95">
+        Забронировать
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] w-full flex items-center justify-center overflow-hidden pt-16">
+  <div class="absolute inset-0 z-0">
+    <div class="absolute inset-0 bg-gradient-to-b from-background-dark/60 via-background-dark/40 to-background-dark z-10"></div>
+    <img class="h-full w-full object-cover" alt="Black Mercedes G-Class on a scenic mountain road in Dagestan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZKE0_BpWxzvcx93qzhAC22-006zZJYxl3Ih0ecSvYruAMFOXn6hfVH7p-05pFJ5v-jHGc19tHV-XjB2nkcvqf2Zkm9BItMgTyjiAXLDzvh8VdA7zzdnCUOnM5hpF_ehEzNN6V88XUZphOKZNluRypw7NMp1RqoLPtHPLTv9zdJsfmI2J0yGgcLeZY0Rb75beIP-QSlLs1o-SaxnV0uga50SWa3NFTPWEWvS8HKf1-4pxm7fRQKKa7tD5RLf43YyfYxF0Qchpc5FM"/>
+  </div>
+  <div class="relative z-20 max-w-7xl px-6 lg:px-20 text-center">
+    <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
+      Самый большой автопарк <br/><span class="text-primary">в Дагестане</span>
+    </h1>
+    <p class="text-lg md:text-xl text-slate-200 mb-12 max-w-3xl mx-auto font-medium">
+      Арендуйте автомобиль и путешествуйте по Дагестану с комфортом. Премиальный сервис для тех, кто ценит свободу и мощь.
+    </p>
+    <!-- Search Form Card -->
+    <div class="mx-auto max-w-5xl rounded-2xl bg-white/10 p-2 backdrop-blur-xl border border-white/20 shadow-2xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-2 bg-background-dark/40 p-4 rounded-xl">
+        <div class="flex flex-col items-start px-4 py-2 border-r border-white/10">
+          <span class="text-[10px] uppercase tracking-widest text-primary font-bold mb-1">Начало аренды</span>
+          <div class="flex items-center gap-2 w-full">
+            <span class="material-symbols-outlined text-slate-400 text-sm">calendar_today</span>
+            <input class="bg-transparent border-0 p-0 text-white placeholder:text-slate-400 focus:ring-0 text-sm w-full font-semibold" placeholder="15 Сен 2024" type="text"/>
+          </div>
+        </div>
+        <div class="flex flex-col items-start px-4 py-2 border-r border-white/10">
+          <span class="text-[10px] uppercase tracking-widest text-primary font-bold mb-1">Конец аренды</span>
+          <div class="flex items-center gap-2 w-full">
+            <span class="material-symbols-outlined text-slate-400 text-sm">calendar_today</span>
+            <input class="bg-transparent border-0 p-0 text-white placeholder:text-slate-400 focus:ring-0 text-sm w-full font-semibold" placeholder="20 Сен 2024" type="text"/>
+          </div>
+        </div>
+        <div class="flex flex-col items-start px-4 py-2 border-r border-white/10">
+          <span class="text-[10px] uppercase tracking-widest text-primary font-bold mb-1">Тип авто</span>
+          <div class="flex items-center gap-2 w-full">
+            <span class="material-symbols-outlined text-slate-400 text-sm">tune</span>
+            <select class="bg-transparent border-0 p-0 text-white focus:ring-0 text-sm w-full font-semibold cursor-pointer">
+              <option class="bg-background-dark">Внедорожники</option>
+              <option class="bg-background-dark">Седаны</option>
+              <option class="bg-background-dark">Спорткары</option>
+            </select>
+          </div>
+        </div>
+        <a href="catalog.html" class="bg-primary text-background-dark rounded-lg h-full flex items-center justify-center gap-2 font-bold hover:bg-primary/90 transition-all py-3">
+          <span class="material-symbols-outlined">search</span>
+          Найти
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Cars Section -->
+<section class="py-24 px-6 lg:px-20 max-w-7xl mx-auto w-full">
+  <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+    <div>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-4">Наш автопарк</h2>
+      <p class="text-slate-400 max-w-xl">Только премиальные модели в идеальном техническом состоянии. Проверены горами, готовы к вашим приключениям.</p>
+    </div>
+    <a class="flex items-center gap-2 text-primary font-bold hover:underline" href="catalog.html">
+      Смотреть все <span class="material-symbols-outlined">arrow_forward</span>
+    </a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Car Card 1 -->
+    <div class="group relative bg-white/5 border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-primary/50">
+      <div class="aspect-[16/10] overflow-hidden">
+        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Modern Mercedes-AMG G63 in matte black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZNhnpzAWFFgLTYgDL15yi4Y0z9r7UqKNhHppC6Lo_rgFaY75W_ESUTAy60pY33IiLJXGQ51DRVBgdoPCp-gJz1dywimoNMbc0Zv1hufw5m-Dj_lk_W_H13WY-V2W61EeNSD35pwoFG4mAByX7w3tZf8odQPtxn8lNTsgFp9-w0w-hAlfYqRqjzUlorUiwOHKE1ERa9G64xbWAaDHKeC5Gkh3Zg99kJFJubiSWegCW0bsq1QVmtnBqXMQ_O_yOF-lAlI8gyGeorMI"/>
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-white uppercase">Mercedes G63 AMG</h3>
+            <p class="text-slate-400 text-xs mt-1">V8 Biturbo • 585 л.с.</p>
+          </div>
+          <div class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase">NEW</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-6">
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">airline_seat_recline_extra</span>
+            <span class="text-[10px] text-slate-300 mt-1">5 Мест</span>
+          </div>
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">settings</span>
+            <span class="text-[10px] text-slate-300 mt-1">АКПП</span>
+          </div>
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">local_gas_station</span>
+            <span class="text-[10px] text-slate-300 mt-1">Бензин</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-2xl font-black text-white">45 000 ₽</span>
+            <span class="text-slate-400 text-sm">/ сут.</span>
+          </div>
+          <a href="details.html" class="bg-white/10 hover:bg-primary hover:text-background-dark text-white p-3 rounded-xl transition-all">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Car Card 2 -->
+    <div class="group relative bg-white/5 border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-primary/50">
+      <div class="aspect-[16/10] overflow-hidden">
+        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="White BMW X5 luxury SUV" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJHT2IRA2zggZ2bz3qjIU4-btwV2m4R70vAnfufqZTg7NsDiy7P0bzT6WOVXuCqV_Pwyg_VYyIyOZ6a_40AkEhN_j7fsigYqvNYRgQdW41tUC77whZIASYbtY-61CHdumrFKEqQwBjcpaNQPpXUwYsZPajnNjoaFNJSMMk3y4iC1fF0oVMAswwbyDVIHnIUrC1ACbO0w3p810qevPNtAapnPqe-SYf4Kx1XE6_SW3l8RYVPB3OVFEL4iGqUeOhaFfDbS-yO5WuyQo"/>
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-white uppercase">BMW X5 M-Pack</h3>
+            <p class="text-slate-400 text-xs mt-1">3.0 Diesel • 340 л.с.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-6">
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">airline_seat_recline_extra</span>
+            <span class="text-[10px] text-slate-300 mt-1">5 Мест</span>
+          </div>
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">settings</span>
+            <span class="text-[10px] text-slate-300 mt-1">АКПП</span>
+          </div>
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">local_gas_station</span>
+            <span class="text-[10px] text-slate-300 mt-1">Дизель</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-2xl font-black text-white">25 000 ₽</span>
+            <span class="text-slate-400 text-sm">/ сут.</span>
+          </div>
+          <a href="catalog.html" class="bg-white/10 hover:bg-primary hover:text-background-dark text-white p-3 rounded-xl transition-all">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Car Card 3 -->
+    <div class="group relative bg-white/5 border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-primary/50">
+      <div class="aspect-[16/10] overflow-hidden">
+        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Toyota Land Cruiser 300 in silver metallic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpJI5cySOv5nRv58DrBQ7us25jknUcvFc30FRfoTmeAOVHGNz40LQqnJH8HngcLel0sI-zbp5dRTIlrL9e2n1irbK44e9j_6EojrjJ2Fg8n-d9FEpThaLYVnDoB7YgBmGip6XhpgoBPz51T8kED56PVi5RSDhTD8mmb78Te2ilnn3sefFa8KK0Vx-nYMNgHnFHafJt9--DprQtGH1WwP5K8M9QIHpL30dGkH7RFLQbGyorN6exq5V3BitlIN_g8XynC7DgnEhAquc"/>
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-white uppercase">Land Cruiser 300</h3>
+            <p class="text-slate-400 text-xs mt-1">3.5 Turbo • 415 л.с.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-6">
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">airline_seat_recline_extra</span>
+            <span class="text-[10px] text-slate-300 mt-1">7 Мест</span>
+          </div>
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">settings</span>
+            <span class="text-[10px] text-slate-300 mt-1">АКПП</span>
+          </div>
+          <div class="flex flex-col items-center p-2 rounded-lg bg-white/5">
+            <span class="material-symbols-outlined text-primary text-lg">local_gas_station</span>
+            <span class="text-[10px] text-slate-300 mt-1">Бензин</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-2xl font-black text-white">35 000 ₽</span>
+            <span class="text-slate-400 text-sm">/ сут.</span>
+          </div>
+          <a href="catalog.html" class="bg-white/10 hover:bg-primary hover:text-background-dark text-white p-3 rounded-xl transition-all">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="py-24 bg-white/5 border-y border-white/5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-20">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-4 uppercase">Почему выбирают нас</h2>
+      <div class="h-1 w-20 bg-primary mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 border border-primary/20">
+          <span class="material-symbols-outlined text-primary text-3xl">verified_user</span>
+        </div>
+        <h4 class="text-lg font-bold text-white mb-2">Полное КАСКО</h4>
+        <p class="text-slate-400 text-sm">Все автомобили застрахованы. Никаких скрытых платежей при повреждениях.</p>
+      </div>
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 border border-primary/20">
+          <span class="material-symbols-outlined text-primary text-3xl">support_agent</span>
+        </div>
+        <h4 class="text-lg font-bold text-white mb-2">Поддержка 24/7</h4>
+        <p class="text-slate-400 text-sm">Мы на связи круглосуточно. Поможем в любой ситуации на дороге.</p>
+      </div>
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 border border-primary/20">
+          <span class="material-symbols-outlined text-primary text-3xl">distance</span>
+        </div>
+        <h4 class="text-lg font-bold text-white mb-2">Безлимит пробег</h4>
+        <p class="text-slate-400 text-sm">Путешествуйте по всему Дагестану без ограничений по километражу.</p>
+      </div>
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 border border-primary/20">
+          <span class="material-symbols-outlined text-primary text-3xl">airport_shuttle</span>
+        </div>
+        <h4 class="text-lg font-bold text-white mb-2">Подача в аэропорт</h4>
+        <p class="text-slate-400 text-sm">Бесплатно доставим и заберем автомобиль в аэропорту Махачкалы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-24 px-6 lg:px-20 max-w-7xl mx-auto w-full">
+  <div class="relative overflow-hidden rounded-[2rem] bg-primary px-8 py-16 md:p-20 flex flex-col items-center text-center text-background-dark">
+    <div class="absolute top-0 left-0 w-full h-full opacity-10">
+      <img class="w-full h-full object-cover" alt="Abstract car contours" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnBeeY11RBolmcot3MU83XVoenckuSZz7rHVEVZ7kTEOyzvIFAf18WZD1NTHjBQB-P9AW7OU8XharLq4nEjdAosUCgUZZNVfzzWYWh9hREc2XC8-MWGXfiVmz3Dn5Xao6J6lCZk2XkVB4q3g-wPlkLcFcrLzryWk9kTIFfDDSnFJ2d8094l2Ekntm-HgDvwVyC1ZR2x70ZekYW1WLrsZACJvBp1h6JZ-pILEpyX7TZiKMQilcN0hd4zartwza-WGZRteVOa16yRJE"/>
+    </div>
+    <div class="relative z-10 max-w-2xl">
+      <h2 class="text-4xl md:text-5xl font-black mb-6 uppercase leading-tight">Готовы к незабываемому <br/>путешествию?</h2>
+      <p class="text-lg font-semibold opacity-80 mb-10">Забронируйте премиальный внедорожник сегодня и получите в подарок набор для пикника в горах.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="catalog.html" class="bg-background-dark text-white px-10 py-4 rounded-xl font-bold hover:bg-slate-900 transition-all shadow-xl">
+          Забронировать сейчас
+        </a>
+        <button class="bg-transparent border-2 border-background-dark text-background-dark px-10 py-4 rounded-xl font-bold hover:bg-background-dark hover:text-white transition-all">
+          Написать в WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-background-dark/50 border-t border-white/5 py-12">
+  <div class="max-w-7xl mx-auto px-6 lg:px-20">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div class="col-span-1">
+        <div class="flex items-center gap-2 mb-6">
+          <span class="material-symbols-outlined text-primary text-2xl">directions_car</span>
+          <h2 class="text-lg font-extrabold tracking-tight text-white uppercase">TripCars</h2>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed">Лучший сервис аренды авто премиум-класса в республике Дагестан. Откройте горы с нами.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Меню</h4>
+        <ul class="space-y-4 text-sm text-slate-400">
+          <li><a class="hover:text-primary transition-colors" href="#">Главная</a></li>
+          <li><a class="hover:text-primary transition-colors" href="catalog.html">Автопарк</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#">Условия аренды</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#">Отзывы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Контакты</h4>
+        <ul class="space-y-4 text-sm text-slate-400">
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">location_on</span> г. Махачкала, ул. Ленина 1</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">call</span> +7 (999) 123-45-67</li>
+          <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">mail</span> info@tripcars.ru</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Соцсети</h4>
+        <div class="flex gap-4">
+          <a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all" href="#">
+            <span class="material-symbols-outlined">public</span>
+          </a>
+          <a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all" href="#">
+            <span class="material-symbols-outlined">photo_camera</span>
+          </a>
+          <a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all" href="#">
+            <span class="material-symbols-outlined">chat</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between gap-4 text-xs text-slate-500 uppercase tracking-widest">
+      <p>© 2024 TRIP CARS DAGESTAN. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
+      <div class="flex gap-6">
+        <a class="hover:text-white transition-colors" href="#">Политика конфиденциальности</a>
+        <a class="hover:text-white transition-colors" href="#">Договор оферты</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+</body></html>
